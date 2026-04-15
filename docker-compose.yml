@@ -1,0 +1,20 @@
+services:
+  openldap:
+    build: .
+    image: openldap-fips:latest
+    container_name: openldap_fips
+    environment:
+      - LDAP_DOMAIN=example.com
+      - LDAP_ORGANIZATION=Example Inc
+      - LDAP_ADMIN_PASSWORD=admin
+    ports:
+      - "389:389"
+      - "636:636"
+    volumes:
+      - openldap_data:/opt/openldap/var/openldap-data
+      - openldap_config:/opt/openldap/etc
+    restart: unless-stopped
+
+volumes:
+  openldap_data:
+  openldap_config:
